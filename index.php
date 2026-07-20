@@ -1,6 +1,8 @@
 <?php
 $pagetitle = "Gizmo Store";
 require_once('assets/header.php');
+// echo bin2hex(random_bytes(32));
+echo rand(100000,999999);
 ?>
 <!-- hero section -->
 <!-- <section class="grid lg:grid-cols-2 justify-center items-start gap-x-12 gap-y-16">

@@ -83,12 +83,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $filelocation = null; // Default avatar
     }
-    // if($avatar['error'] == 0) {
-    //     $filename = uniqid("avatar_") . '.' . pathinfo($avatar['name'], PATHINFO_EXTENSION);
-    //     $filelocation = "profilepictures/" . $filename;
-    //     move_uploaded_file($avatar['tmp_name'], $filelocation);
-    //     echo $filename;
-    // }
 
     // // Database Population
     if ($fnerr == "" && $lnerr == "" && $emerr == "" && $passerr == "" && $cpasserr == "" && $telerr == "" && $doberr == "") {
