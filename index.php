@@ -1,6 +1,7 @@
 <?php
 $pagetitle = "Gizmo Store";
 require_once('assets/header.php');
+
 // echo bin2hex(random_bytes(32));
 echo rand(100000,999999);
 ?>
@@ -77,17 +78,30 @@ echo rand(100000,999999);
 <?php
 // echo uniqid("avatar_");
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $avatar = $_FILES['avatar'] ?? null;
-    if($avatar['error'] == 0) {
-        $filename = uniqid("avatar_") . '.' . pathinfo($avatar['name'], PATHINFO_EXTENSION);
-        $filelocation = "profilepictures/" . $filename;
-        move_uploaded_file($avatar['tmp_name'], $filelocation);
-        echo '<pre>';
-        print_r($avatar);
-        echo '</pre>';
-        echo $filename;
-    }
+    require_once('assets/mailer.php');
 }
+//     $mail->setFrom('info@6bytes.site', 'Gizmo');
+//     $mail->addAddress('olugbengaraymond20@gmail.com', "Olu");
+//     $mail->isHTML(true);
+//     $mail->Subject = 'Testing';
+//     $mail->Body = "<h1> Just Testing </h1>";
+//     $mail->AltBody = "Just Testing";
+//     if($mail->send()) {
+//         echo "<h1>Mail Sent</h1>";
+//     } else {
+//         echo "<h1>Mail Failed to send</h1>";
+//     }
+//     $avatar = $_FILES['avatar'] ?? null;
+//     if($avatar['error'] == 0) {
+//         $filename = uniqid("avatar_") . '.' . pathinfo($avatar['name'], PATHINFO_EXTENSION);
+//         $filelocation = "profilepictures/" . $filename;
+//         move_uploaded_file($avatar['tmp_name'], $filelocation);
+//         echo '<pre>';
+//         print_r($avatar);
+//         echo '</pre>';
+//         echo $filename;
+//     }
+// }
 ?>
 <script>
     const uploadFile = document.getElementById('uploadFile');

@@ -2,6 +2,7 @@
 $pagetitle = "Register";
 require_once('assets/header.php');
 require_once('assets/db_connect.php');
+require_once("assets/mailer.php");
 
 // initialize variables to store form data
 $msg = $firstname = $lastname = $email = $password = $confirm_password = $tel = $dob = "";
@@ -86,9 +87,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // // Database Population
     if ($fnerr == "" && $lnerr == "" && $emerr == "" && $passerr == "" && $cpasserr == "" && $telerr == "" && $doberr == "") {
-        $query = "INSERT INTO users(firstname, lastname, email, password, tel, dob, profile_picture) VALUES (?,?, ?, ?, ?, ?, ?)";
+        $code = rand(100000, 999999);
+        $fullname = $firstname . " " . $lastname;
+        $link = "http://localhost/gizmo/verify.php?code=$code";
+        $query = "INSERT INTO users(firstname, lastname, email, password, tel, dob, profile_picture, verification_code) VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = mysqli_prepare($conn, $query);
-        $stmt->bind_param("sssssss", $firstname, $lastname, $email, $password, $tel, $dob, $filelocation);
+        $stmt->bind_param("ssssssss", $firstname, $lastname, $email, $password, $tel, $dob, $filelocation, $code);
+        $mail->addAddress($email, $fullname);
+
+        // Content
+        $mail->isHTML(true);
+        $mail->Subject = 'Account Verification';
+        $mail->Body = "<h1>Hello $fullname</h1> <p>Thank you for registering on our platform Gizmo Store</p> <p>here is your verification code: $code </p> <p> Or click this link to verify <a href='$link'>Verify Here</a>";
+
+        $mail->send();
         if ($stmt->execute()) {
             if (isset($filelocation)) {
                 move_uploaded_file($avatar['tmp_name'], $filelocation);
