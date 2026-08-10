@@ -1,0 +1,25 @@
+     <div class="w-24 h-16">
+                                <input
+                                    class="w-full h-full flex flex-col items-center justify-center text-center px-5 outline-none rounded-xl border border-slate-200 text-lg bg-white focus:bg-slate-50 focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600 transition-all font-semibold"
+                                    type="text" name="" id="" maxlength="1">
+                            </div>
+                            <div class="w-24 h-16">
+                                <input
+                                    class="w-full h-full flex flex-col items-center justify-center text-center px-5 outline-none rounded-xl border border-slate-200 text-lg bg-white focus:bg-slate-50 focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600 transition-all font-semibold"
+                                    type="text" name="" id="" maxlength="1">
+                            </div>
+                            <div class="w-24 h-16">
+                                <input
+                                    class="w-full h-full flex flex-col items-center justify-center text-center px-5 outline-none rounded-xl border border-slate-200 text-lg bg-white focus:bg-slate-50 focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600 transition-all font-semibold"
+                                    type="text" name="" id="" maxlength="1">
+                            </div>
+                            <div class="w-24 h-16">
+                                <input
+                                    class="w-full h-full flex flex-col items-center justify-center text-center px-5 outline-none rounded-xl border border-slate-200 text-lg bg-white focus:bg-slate-50 focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600 transition-all font-semibold"
+                                    type="text" name="" id="" maxlength="1">
+                            </div>
+                            <div class="w-24 h-16">
+                                <input
+                                    class="w-full h-full flex flex-col items-center justify-center text-center px-5 outline-none rounded-xl border border-slate-200 text-lg bg-white focus:bg-slate-50 focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600 transition-all font-semibold"
+                                    type="text" name="" id="" maxlength="1">
+                            </div>

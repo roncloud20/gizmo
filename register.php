@@ -1,4 +1,5 @@
 <?php
+ob_start(); // Turns on output buffering
 $pagetitle = "Register";
 require_once('assets/header.php');
 require_once('assets/db_connect.php');
@@ -89,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($fnerr == "" && $lnerr == "" && $emerr == "" && $passerr == "" && $cpasserr == "" && $telerr == "" && $doberr == "") {
         $code = rand(100000, 999999);
         $fullname = $firstname . " " . $lastname;
-        $link = "http://localhost/gizmo/verify.php?code=$code";
+        $link = "http://localhost/gizmo/verify.php?email=$email&code=$code";
         $query = "INSERT INTO users(firstname, lastname, email, password, tel, dob, profile_picture, verification_code) VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = mysqli_prepare($conn, $query);
         $stmt->bind_param("ssssssss", $firstname, $lastname, $email, $password, $tel, $dob, $filelocation, $code);
@@ -107,6 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $msg = "<h1 class='text-green-500'>Registration successful!</h1>";
+            header("Location: http://localhost/gizmo/verify.php?email=$email");
         } else {
             $msg = "<h1 class='text-red-500'>Registration failed.</h1>";
         }
